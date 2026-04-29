@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sal&oacute;n &Scaron;arm &mdash; Kader&iacute;ctvo, Nechtov&yacute; Dizajn &amp; Kozmetika</title>
+    <meta name="description" content="Sal&oacute;n &Scaron;arm &mdash; premi&eacute;rov&yacute; sal&oacute;n kr&aacute;sy v Petr&zcaron;alke, Bratislava. Kader&iacute;ctvo, nechtov&yacute; dizajn a profesion&aacute;lna kozmetika.">
+    <link rel="icon" type="image/png" href="sarm.png">
+
+    <!-- Fonts: Satoshi + Cabinet Grotesk (taste-skill approved, NO Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons (taste-skill approved) -->
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <img src="sarm.png" alt="Sal&oacute;n &Scaron;arm" class="logo-img">
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#sluzby">Slu&zcaron;by</a>
+                <a href="#o-nas">O n&aacute;s</a>
+                <a href="#galeria">Gal&eacute;ria</a>
+                <a href="#cennik">Cenn&iacute;k</a>
+                <a href="#kontakt">Kontakt</a>
+            </div>
+            <a href="#rezervacia" class="nav-cta">Rezervova&tcedil;</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <a href="#sluzby" class="mobile-link">Slu&zcaron;by</a>
+            <a href="#o-nas" class="mobile-link">O n&aacute;s</a>
+            <a href="#galeria" class="mobile-link">Gal&eacute;ria</a>
+            <a href="#cennik" class="mobile-link">Cenn&iacute;k</a>
+            <a href="#kontakt" class="mobile-link">Kontakt</a>
+            <a href="#rezervacia" class="mobile-link mobile-cta">Rezervova&tcedil;</a>
+        </div>
+    </div>
+
+    <!-- Hero Section: Centered with video background -->
+    <section class="hero" id="hero">
+        <!-- Video Background -->
+        <div class="hero-video-wrap">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="design.mp4" type="video/mp4">
+            </video>
+            <!-- Inward gradient mask: fades video edges into site background -->
+            <div class="hero-video-mask"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-center">
+                <div class="hero-tag">
+                    <span class="tag-dot"></span>
+                    Premi&eacute;rov&yacute; sal&oacute;n kr&aacute;sy
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Kr&aacute;sa,</span>
+                    <span class="title-line title-italic">ktor&aacute; v&aacute;s</span>
+                    <span class="title-line">definuje</span>
+                </h1>
+                <p class="hero-desc">
+                    Profesion&aacute;lne kader&iacute;ctvo, nechtov&yacute; dizajn a kozmetick&eacute; o&scaron;etrenia
+                    v prostred&iacute;, kde sa ka&zcaron;d&yacute; detail podr&iacute;dil v&aacute;&scaron;mu pohodliu.
+                </p>
+                <div class="hero-actions">
+                    <a href="#rezervacia" class="btn btn-primary">
+                        <span>Objednajte sa</span>
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="#sluzby" class="btn btn-ghost">
+                        <span>Na&scaron;e slu&zcaron;by</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">5+</span>
+                        <span class="stat-label">rokov sk&uacute;senost&iacute;</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">Stovky</span>
+                        <span class="stat-label">spokojn&yacute;ch z&aacute;kazn&iacute;kov</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat">
+                        <span class="stat-number">4,8 / 5</span>
+                        <span class="stat-label">hodnotenie Google</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Scroll Video Section: frame-by-frame scrub with text reveals -->
+    <section class="scroll-video" id="scroll-video">
+        <div class="scroll-video-sticky">
+            <canvas class="scroll-video-canvas" id="scrollCanvas"></canvas>
+            <video class="scroll-video-src" id="scrollVideoSrc" muted playsinline preload="auto" style="display:none">
+                <source src="design2.mp4" type="video/mp4">
+            </video>
+            <div class="scroll-video-mask"></div>
+
+            <!-- Text panels — accumulate as you scroll (data-appear = when to show, stays visible) -->
+            <div class="scroll-video-overlay">
+                <div class="scroll-text-panel" data-appear="0.08">
+                    <span class="scroll-text-tag">5+ rokov sk&uacute;senost&iacute;</span>
+                    <h2 class="scroll-text-title">Ka&zcaron;d&yacute; detail <em>m&aacute; zmysel</em></h2>
+                    <p class="scroll-text-desc">Kr&aacute;sa a remeslo v jednom. Ka&zcaron;d&yacute; strih a odtie&ncaron; premy&scaron;len&yacute; do posledn&eacute;ho detailu.</p>
+                </div>
+                <div class="scroll-text-panel" data-appear="0.35">
+                    <span class="scroll-text-tag">Stovky spokojn&yacute;ch z&aacute;kazn&iacute;kov</span>
+                    <h2 class="scroll-text-title">Remeslo <em>svetovej triedy</em></h2>
+                    <p class="scroll-text-desc">Profesion&aacute;lne produkty, medzin&aacute;rodn&eacute; &scaron;kolenia a individu&aacute;lny pr&iacute;stup ku ka&zcaron;d&eacute;mu klientovi.</p>
+                </div>
+                <div class="scroll-text-panel" data-appear="0.6">
+                    <span class="scroll-text-tag">Hodnotenie na Google: 4,8 / 5</span>
+                    <h2 class="scroll-text-title">Stvoren&yacute; <em>pre v&aacute;s</em></h2>
+                    <p class="scroll-text-desc">Pr&eacute;miov&aacute; kozmetika, modern&yacute; priestor a absol&uacute;tne pohodlie. Nav&scaron;t&iacute;vte n&aacute;s.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="sluzby">
+        <div class="section-container">
+            <div class="section-header section-header--left">
+                <span class="section-tag">Na&scaron;e slu&zcaron;by</span>
+                <h2 class="section-title">V&scaron;etko pre va&scaron;u<br><em>dokonal&uacute; kr&aacute;su</em></h2>
+            </div>
+
+            <!-- Zig-zag layout (taste-skill: NO 3-column equal cards) -->
+            <div class="services-grid">
+                <!-- Service 1: Kadernictvo -->
+                <div class="service-card service-card--large" data-reveal>
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=700&h=500&fit=crop" alt="Kader&iacute;ctvo" loading="lazy">
+                        <div class="service-card-number">01</div>
+                    </div>
+                    <div class="service-card-content">
+                        <h3 class="service-card-title">Kader&iacute;ctvo</h3>
+                        <p class="service-card-desc">
+                            Strih, f&uacute;kanie, farbenie, mel&iacute;r, keratinov&aacute; rek&oacute;nstrukcia &ndash;
+                            pou&zcaron;&iacute;vame v&yacute;lu&ccaron;ne profesion&aacute;lne produkty Kérastase a Wella.
+                        </p>
+                        <ul class="service-card-list">
+                            <li><i class="ph ph-check-circle"></i> D&aacute;mske a p&aacute;nske strihy</li>
+                            <li><i class="ph ph-check-circle"></i> Farbenie a mel&iacute;r</li>
+                            <li><i class="ph ph-check-circle"></i> Svadob&eacute; &uacute;&ccaron;esy</li>
+                            <li><i class="ph ph-check-circle"></i> Hĺbkov&aacute; rekon&scaron;trukcia vlasov</li>
+                        </ul>
+                        <a href="#cennik" class="service-card-link">
+                            Zobrazi&tcedil; cenn&iacute;k
+                            <i class="ph ph-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Nechtovy dizajn -->
+                <div class="service-card service-card--medium" data-reveal>
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=450&fit=crop" alt="Nechtov&yacute; dizajn" loading="lazy">
+                        <div class="service-card-number">02</div>
+                    </div>
+                    <div class="service-card-content">
+                        <h3 class="service-card-title">Nechtov&yacute; dizajn</h3>
+                        <p class="service-card-desc">
+                            Gel-lak, akrylov&eacute; nechty, japonsk&aacute; manik&uacute;ra, nail-art &ndash;
+                            ka&zcaron;d&yacute; detail je pre n&aacute;s umenie.
+                        </p>
+                        <ul class="service-card-list">
+                            <li><i class="ph ph-check-circle"></i> Gel-lakov&aacute; &uacute;prava</li>
+                            <li><i class="ph ph-check-circle"></i> Modelov&aacute; necht&iacute;kov&aacute; tvorba</li>
+                            <li><i class="ph ph-check-circle"></i> Pedik&uacute;ra</li>
+                        </ul>
+                        <a href="#cennik" class="service-card-link">
+                            Zobrazi&tcedil; cenn&iacute;k
+                            <i class="ph ph-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3: Kozmetika -->
+                <div class="service-card service-card--medium" data-reveal>
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&h=450&fit=crop" alt="Kozmetika" loading="lazy">
+                        <div class="service-card-number">03</div>
+                    </div>
+                    <div class="service-card-content">
+                        <h3 class="service-card-title">Kozmetika</h3>
+                        <p class="service-card-desc">
+                            Ple&tcedil;ov&eacute; o&scaron;etrenia, hydrafacial, mikrojehli&ccaron;kov&aacute;
+                            mezoter&aacute;pia a profesion&aacute;lne l&iacute;&ccaron;enie pre ka&zcaron;d&uacute; pr&iacute;le&zcaron;itos&tcedil;.
+                        </p>
+                        <ul class="service-card-list">
+                            <li><i class="ph ph-check-circle"></i> Ple&tcedil;ov&eacute; o&scaron;etrenia</li>
+                            <li><i class="ph ph-check-circle"></i> L&iacute;&ccaron;enie a &uacute;prava obru&ccaron;ia</li>
+                            <li><i class="ph ph-check-circle"></i> Depilacia voskom</li>
+                        </ul>
+                        <a href="#cennik" class="service-card-link">
+                            Zobrazi&tcedil; cenn&iacute;k
+                            <i class="ph ph-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="o-nas">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-images" data-reveal>
+                    <div class="about-image about-image--main">
+                        <img src="https://images.unsplash.com/photo-1633681122956-4127b9955938?w=600&h=750&fit=crop" alt="Interi&eacute;r sal&oacute;nu" loading="lazy">
+                    </div>
+                    <div class="about-image about-image--accent">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=500&fit=crop" alt="N&aacute;&scaron; t&iacute;m" loading="lazy">
+                    </div>
+                </div>
+                <div class="about-content" data-reveal>
+                    <span class="section-tag">O n&aacute;s</span>
+                    <h2 class="section-title">Miesto, kde sa<br><em>kr&aacute;sa stretne s remeslom</em></h2>
+                    <p class="about-text">
+                        Sal&oacute;n &Scaron;arm vznikol z l&aacute;sky k detailom a presvedcenia, &zcaron;e ka&zcaron;d&yacute;
+                        &ccaron;lovek si zasl&uacute;&zcaron;i moment len pre seba. U&zcaron; viac ako 5 rokov
+                        kombinujeme odborn&eacute; znalosti s t&yacute;m najlep&scaron;&iacute;m, &ccaron;o svetov&aacute; kozmetika pon&uacute;ka.
+                    </p>
+                    <p class="about-text">
+                        N&aacute;&scaron; t&iacute;m &scaron;iestich &scaron;pecialistov pravideln&eacute; absolvuje
+                        medzin&aacute;rodn&eacute; &scaron;kolenia, aby v&aacute;m v&zcaron;dy priniesol najnov&scaron;ie trendy
+                        a techniky z Par&iacute;&zcaron;a, Milano &ccaron;i Lond&yacute;na.
+                    </p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="ph ph-heart"></i>
+                            </div>
+                            <div>
+                                <strong>Osobn&yacute; pr&iacute;stup</strong>
+                                <span>Ka&zcaron;d&yacute; klient je pre n&aacute;s jedine&ccaron;n&yacute;</span>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="ph ph-leaf"></i>
+                            </div>
+                            <div>
+                                <strong>Pr&iacute;rodn&aacute; kozmetika</strong>
+                                <span>Pou&zcaron;&iacute;vame certifikovan&eacute; produkty</span>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="about-feature-icon">
+                                <i class="ph ph-certificate"></i>
+                            </div>
+                            <div>
+                                <strong>Certifikovan&yacute; t&iacute;m</strong>
+                                <span>Pravideln&eacute; medzin&aacute;rodn&eacute; &scaron;kolenia</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeria">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Gal&eacute;ria</span>
+                <h2 class="section-title">Na&scaron;a <em>pr&aacute;ca</em></h2>
+                <p class="section-subtitle">Ka&zcaron;d&yacute; v&yacute;sledok je origin&aacute;l &mdash; presne tak, ako v&aacute;&scaron; &scaron;t&yacute;l.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item--tall" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=500&h=700&fit=crop" alt="Pr&aacute;ca sal&oacute;nu" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Farbenie a strih</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?w=500&h=500&fit=crop" alt="Nechtov&yacute; dizajn" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Gel-lak dizajn</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=500&h=500&fit=crop" alt="Kozmetick&eacute; o&scaron;etrenie" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Ple&tcedil;ov&eacute; o&scaron;etrenie</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-item--tall" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=500&h=700&fit=crop" alt="&Uacute;&ccaron;es" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Svadob&eacute; &uacute;&ccaron;esy</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=500&h=500&fit=crop" alt="Interi&eacute;r" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>N&aacute;&scaron; priestor</span>
+                    </div>
+                </div>
+                <div class="gallery-item" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=500&h=500&fit=crop" alt="Nechty" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Nail art</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="cennik">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Cenn&iacute;k</span>
+                <h2 class="section-title">Transparentn&eacute; <em>ceny</em></h2>
+                <p class="section-subtitle">V&scaron;etky ceny s&uacute; orienta&ccaron;n&eacute;. Presn&uacute; kalkulaciu z&iacute;skate pri konzult&aacute;cii.</p>
+            </div>
+
+            <div class="pricing-tabs">
+                <button class="pricing-tab active" data-tab="kadernictvo">Kader&iacute;ctvo</button>
+                <button class="pricing-tab" data-tab="nechty">Nechty</button>
+                <button class="pricing-tab" data-tab="kozmetika">Kozmetika</button>
+            </div>
+
+            <div class="pricing-content">
+                <!-- Kadernictvo -->
+                <div class="pricing-panel active" id="panel-kadernictvo">
+                    <div class="price-list">
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">D&aacute;msky strih + f&uacute;kanie</span>
+                                <span class="price-item-duration">60 min</span>
+                            </div>
+                            <span class="price-item-value">od 35 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">P&aacute;nsky strih</span>
+                                <span class="price-item-duration">30 min</span>
+                            </div>
+                            <span class="price-item-value">od 18 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Farbenie kr&aacute;tke vlasy</span>
+                                <span class="price-item-duration">90 min</span>
+                            </div>
+                            <span class="price-item-value">od 55 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Farbenie dlh&eacute; vlasy</span>
+                                <span class="price-item-duration">120 min</span>
+                            </div>
+                            <span class="price-item-value">od 75 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Mel&iacute;r / Balayage</span>
+                                <span class="price-item-duration">150 min</span>
+                            </div>
+                            <span class="price-item-value">od 85 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Keratinov&aacute; rekon&scaron;trukcia</span>
+                                <span class="price-item-duration">120 min</span>
+                            </div>
+                            <span class="price-item-value">od 90 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Svadob&eacute; &uacute;&ccaron;es</span>
+                                <span class="price-item-duration">90 min</span>
+                            </div>
+                            <span class="price-item-value">od 60 &euro;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nechty -->
+                <div class="pricing-panel" id="panel-nechty">
+                    <div class="price-list">
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Manik&uacute;ra + gel-lak</span>
+                                <span class="price-item-duration">75 min</span>
+                            </div>
+                            <span class="price-item-value">od 32 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Akrylov&eacute; nechty &ndash; nov&aacute; sada</span>
+                                <span class="price-item-duration">120 min</span>
+                            </div>
+                            <span class="price-item-value">od 48 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Dopln&tcedil;enie gelu</span>
+                                <span class="price-item-duration">75 min</span>
+                            </div>
+                            <span class="price-item-value">od 35 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Japonsk&aacute; manik&uacute;ra</span>
+                                <span class="price-item-duration">60 min</span>
+                            </div>
+                            <span class="price-item-value">od 28 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Pedik&uacute;ra + gel-lak</span>
+                                <span class="price-item-duration">75 min</span>
+                            </div>
+                            <span class="price-item-value">od 38 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Nail art (za necht)</span>
+                                <span class="price-item-duration">&mdash;</span>
+                            </div>
+                            <span class="price-item-value">od 2 &euro;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kozmetika -->
+                <div class="pricing-panel" id="panel-kozmetika">
+                    <div class="price-list">
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Klasick&eacute; ple&tcedil;ov&eacute; o&scaron;etrenie</span>
+                                <span class="price-item-duration">60 min</span>
+                            </div>
+                            <span class="price-item-value">od 40 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Hydrafacial</span>
+                                <span class="price-item-duration">75 min</span>
+                            </div>
+                            <span class="price-item-value">od 65 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Mikrojehli&ccaron;kov&aacute; mezoter&aacute;pia</span>
+                                <span class="price-item-duration">60 min</span>
+                            </div>
+                            <span class="price-item-value">od 70 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Profesion&aacute;lne l&iacute;&ccaron;enie</span>
+                                <span class="price-item-duration">45 min</span>
+                            </div>
+                            <span class="price-item-value">od 35 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">&Uacute;prava a farbenie obo&ccaron;ia</span>
+                                <span class="price-item-duration">30 min</span>
+                            </div>
+                            <span class="price-item-value">od 15 &euro;</span>
+                        </div>
+                        <div class="price-item" data-reveal>
+                            <div class="price-item-info">
+                                <span class="price-item-name">Depil&aacute;cia voskom</span>
+                                <span class="price-item-duration">30 min</span>
+                            </div>
+                            <span class="price-item-value">od 12 &euro;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Recenzie</span>
+                <h2 class="section-title">Hovor&iacute;a <em>za n&aacute;s</em></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-stars">
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        &ldquo;Dnes som bola v sal&oacute;ne prv&yacute; kr&aacute;t a ve&lcaron;k&aacute; spokojnos&tcedil;. Sle&ccaron;na mi robila ombr&eacute;, ve&lcaron;mi &scaron;ikovn&aacute; a person&aacute;l tak isto ve&lcaron;mi mil&iacute;. Rada sa sem vr&aacute;tim zas!&rdquo;
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar testimonial-avatar--initial">L</div>
+                        <div>
+                            <strong>Lenka Reif</strong>
+                            <span>Google recenzia &mdash; 5/5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-stars">
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        &ldquo;V&yacute;born&eacute; kader&iacute;n&iacute;cky, rodinn&aacute; atmosf&eacute;ra.&rdquo;
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar testimonial-avatar--initial">L</div>
+                        <div>
+                            <strong>Lucka Eliasova</strong>
+                            <span>Google recenzia &mdash; 5/5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-reveal>
+                    <div class="testimonial-stars">
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                        <i class="ph ph-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        &ldquo;Pr&iacute;jemn&eacute; prostredie, pr&iacute;jemn&yacute; &lcaron;udia a dobr&yacute; pocit &mdash; dobre sa tam c&iacute;tim.&rdquo;
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar testimonial-avatar--initial">J</div>
+                        <div>
+                            <strong>Jana Reh&aacute;kov&aacute;</strong>
+                            <span>Google recenzia &mdash; 5/5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking / Contact Section -->
+    <section class="contact" id="kontakt">
+        <div class="section-container">
+            <div class="contact-grid">
+                <div class="contact-info" data-reveal>
+                    <span class="section-tag">Kontakt</span>
+                    <h2 class="section-title">Nav&scaron;t&iacute;vte <em>n&aacute;s</em></h2>
+                    <p class="contact-desc">
+                        Teš&iacute;me sa na va&scaron;u n&aacute;v&scaron;tevu. Objedna&tcedil; sa m&ocirc;&zcaron;ete telefonicky,
+                        cez formul&aacute;r alebo priamo na na&scaron;om Instagrame.
+                    </p>
+
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <div>
+                                <strong>Adresa</strong>
+                                <span>Romanova 1654/3, 851 02 Petr&zcaron;alka, Bratislava</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="ph ph-phone"></i>
+                            </div>
+                            <div>
+                                <strong>Telef&oacute;n</strong>
+                                <span>+421 2/625 201 66</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="ph ph-clock"></i>
+                            </div>
+                            <div>
+                                <strong>Otv&aacute;racie hodiny</strong>
+                                <span>Po: 13:00 &ndash; 21:00<br>Ut &ndash; Pi: 8:00 &ndash; 21:00<br>So: 8:00 &ndash; 13:00<br>Ne: Zatvoren&eacute;</span>
+                            </div>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-detail-icon">
+                                <i class="ph ph-instagram-logo"></i>
+                            </div>
+                            <div>
+                                <strong>Instagram</strong>
+                                <span>@salon.sarm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper" id="rezervacia" data-reveal>
+                    <h3 class="contact-form-title">Rezerv&aacute;cia</h3>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Meno a priezvisko</label>
+                            <input type="text" id="name" name="name" placeholder="Napr. Jana Nov&aacute;kov&aacute;" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Telef&oacute;n</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+421 9XX XXX XXX" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="vas@email.sk">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Slu&zcaron;ba</label>
+                            <select id="service" name="service" required>
+                                <option value="" disabled selected>Vyberte slu&zcaron;bu</option>
+                                <optgroup label="Kader&iacute;ctvo">
+                                    <option>D&aacute;msky strih + f&uacute;kanie</option>
+                                    <option>P&aacute;nsky strih</option>
+                                    <option>Farbenie</option>
+                                    <option>Mel&iacute;r / Balayage</option>
+                                    <option>Keratinov&aacute; rekon&scaron;trukcia</option>
+                                    <option>Svadob&eacute; &uacute;&ccaron;es</option>
+                                </optgroup>
+                                <optgroup label="Nechty">
+                                    <option>Manik&uacute;ra + gel-lak</option>
+                                    <option>Akrylov&eacute; nechty</option>
+                                    <option>Dopln&tcedil;enie gelu</option>
+                                    <option>Pedik&uacute;ra</option>
+                                </optgroup>
+                                <optgroup label="Kozmetika">
+                                    <option>Ple&tcedil;ov&eacute; o&scaron;etrenie</option>
+                                    <option>Hydrafacial</option>
+                                    <option>Profesion&aacute;lne l&iacute;&ccaron;enie</option>
+                                    <option>Depil&aacute;cia</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pozn&aacute;mka</label>
+                            <textarea id="message" name="message" rows="3" placeholder="Napr&iacute;klad preferovan&yacute; &ccaron;as, &scaron;pecifick&eacute; po&zcaron;iadavky..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Odosla&tcedil; rezerv&aacute;ciu</span>
+                            <i class="ph ph-paper-plane-tilt"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <img src="sarm.png" alt="Sal&oacute;n &Scaron;arm" class="logo-img">
+                    </a>
+                    <p class="footer-desc">
+                        Premi&eacute;rov&yacute; sal&oacute;n kr&aacute;sy v Petr&zcaron;alke, Bratislava. Kader&iacute;ctvo, nechtov&yacute; dizajn
+                        a profesion&aacute;lna kozmetika pod jednou strechou.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <h4>Nav&iacute;gacia</h4>
+                    <a href="#sluzby">Slu&zcaron;by</a>
+                    <a href="#o-nas">O n&aacute;s</a>
+                    <a href="#galeria">Gal&eacute;ria</a>
+                    <a href="#cennik">Cenn&iacute;k</a>
+                    <a href="#kontakt">Kontakt</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Slu&zcaron;by</h4>
+                    <a href="#cennik">Kader&iacute;ctvo</a>
+                    <a href="#cennik">Nechtov&yacute; dizajn</a>
+                    <a href="#cennik">Kozmetika</a>
+                    <a href="#cennik">Svadob&eacute; slu&zcaron;by</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Kontakt</h4>
+                    <span>Romanova 1654/3, Petr&zcaron;alka</span>
+                    <span>+421 2/625 201 66</span>
+                    <span>www.salonsarm.sk</span>
+                    <span>@salon.sarm</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2024 Sal&oacute;n &Scaron;arm. V&scaron;etky pr&aacute;va vyhraden&eacute;.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
